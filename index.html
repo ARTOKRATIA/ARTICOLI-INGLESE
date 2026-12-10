@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alberto Rizzo, artista di Bagheria al Met Museum di New York | Artokratia</title>
+<meta name="description" content="Alberto Rizzo, pittore e artista originario di Bagheria (Palermo), è il primo italiano ammesso al Copyist Program del Metropolitan Museum of Art (Met) di New York dal 1872.">
+<meta name="robots" content="index, follow">
+</head>
+<body style="background-color: #f2f2f2; margin: 0; padding: 20px;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://googleapis.com');
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow-x: hidden;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    color: #111111;
+  }
+
+  /* FOGLIO DI GIORNALE PRINCIPALE */
+  .pagina-giornale {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 35px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.15);
+    transition: all 0.4s ease;
+  }
+  .pagina-giornale:hover {
+    background-color: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  }
+
+  /* BARRA SUPERIORE */
+  .barra-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #111111;
+    color: #222222;
+  }
+
+  /* TESTATA DEL GIORNALE */
+  .testata-giornale {
+    text-align: center;
+    padding: 14px 0;
+    border-bottom: 4px double #111111;
+  }
+  .testata-giornale h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0;
+    color: #000000;
+  }
+  .testata-giornale .sottotitolo-testata {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 4px;
+    color: #222222;
+  }
+
+  /* TITOLO ARTICOLO */
+  .blocco-titolo {
+    text-align: center;
+    padding: 18px 0 14px 0;
+    border-bottom: 1px solid #333333;
+    margin-bottom: 14px;
+  }
+  .occhiello {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: #8b1e1e;
+  }
+  .blocco-titolo h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 10px 0;
+    color: #000000;
+  }
+  .sommario {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.45;
+    max-width: 85%;
+    margin: 0 auto 10px auto;
+    color: #222222;
+  }
+  .firma-redazione {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #333333;
+  }
+
+  /* BARRA AUDIO LETTURA ARTICOLO */
+  .barra-audio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 22px auto;
+    padding: 8px 16px;
+    border-bottom: 1px dashed #bbbbbb;
+    max-width: 480px;
+  }
+  .btn-audio {
+    background-color: #181818;
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .btn-audio:hover {
+    background-color: #8b1e1e;
+  }
+  .btn-stop {
+    background-color: transparent;
+    color: #333333;
+    border: 1px solid #999999;
+  }
+  .btn-stop:hover {
+    background-color: #333333;
+    color: #ffffff;
+  }
+  .stato-audio {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #444444;
+  }
+
+  /* GRIGLIA A 3 COLONNE */
+  .griglia-colonne {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .colonna {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.65;
+    text-align: justify;
+  }
+  .colonna p {
+    margin: 0 0 14px 0;
+  }
+  .colonna strong {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+  }
+
+  .colonna-centrale {
+    border-left: 1px solid rgba(0, 0, 0, 0.2);
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 0 20px;
+  }
+
+  /* CAPOLETTERA GRANDE INIZIALE */
+  .capolettera::first-letter {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    float: left;
+    line-height: 0.85;
+    padding-right: 8px;
+    padding-top: 4px;
+    color: #000000;
+  }
+
+  /* CITAZIONE IN EVIDENZA */
+  .citazione-box {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: center;
+    padding: 12px 6px;
+    margin-bottom: 14px;
+    border-top: 1px solid #222222;
+    border-bottom: 1px solid #222222;
+    color: #000000;
+  }
+
+  /* SCHEDA LATERALE DESTRA */
+  .scheda-destra {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-top: 2px solid #111111;
+    border-bottom: 2px solid #111111;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+  }
+  .scheda-destra h4 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #555555;
+    padding-bottom: 4px;
+  }
+  .scheda-destra p {
+    margin: 0 0 8px 0;
+    line-height: 1.45;
+  }
+  .scheda-destra strong {
+    font-weight: 700;
+  }
+  .scheda-destra ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .scheda-destra li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  /* RIQUADRO FOTO E DIDASCALIA */
+  .box-foto {
+    margin-top: 24px;
+    padding: 10px;
+    border: 1px solid #333333;
+    background-color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+  }
+    .box-foto img {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: 0.35;
+    transition: opacity 0.4s ease;
+  }
+  .pagina-giornale:hover .box-foto img {
+    opacity: 1;
+  }
+
+  .didascalia-foto {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    margin-top: 8px;
+    color: #222222;
+  }
+
+  /* SEZIONE ECO MEDIATICA */
+  .sezione-eco {
+    margin-top: 24px;
+  }
+  .barra-titolo-eco {
+    border-top: 2px solid #111111;
+    padding-top: 4px;
+    margin-bottom: 14px;
+  }
+  .barra-titolo-eco span {
+    display: block;
+    background-color: #181818;
+    color: #ffffff;
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 10px;
+  }
+  .griglia-eco {
+    display: flex;
+    gap: 16px;
+  }
+  .box-eco {
+    flex: 1;
+    border: 1px solid #cccccc;
+    background-color: rgba(255, 255, 255, 0.35);
+    padding: 16px 18px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+  .box-eco:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+  .box-eco h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #8b1e1e;
+    margin: 0 0 10px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #bbbbbb;
+  }
+  .box-eco p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #111111;
+    margin: 0;
+    text-align: left;
+  }
+
+  /* PIÈ DI PAGINA */
+  .footer-giornale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: 20px;
+    padding-top: 8px;
+    border-top: 2px solid #111111;
+    color: #333333;
+  }
+.btn-casuale {
+  color: #111111;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.btn-casuale:hover {
+  color: #8b1e1e;
+  text-decoration: underline;
+}
+
+  /* ADATTAMENTO SMARTPHONE */
+  @media (max-width: 768px) {
+    .pagina-giornale { padding: 18px 16px; }
+    .barra-top, .footer-giornale { flex-direction: column; text-align: center; gap: 4px; }
+    .testata-giornale h1 { font-size: 26px; }
+    .blocco-titolo h2 { font-size: 22px; }
+    .griglia-colonne, .griglia-eco { flex-direction: column; }
+    .colonna-centrale { border-left: none; border-right: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pagina-giornale">
+
+  <div class="barra-top">
+    <span>Special Edition — Culture &amp; Art</span>
+    <span>
+  <a href="https://www.artokratia.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">www.artokratia.com</a> 
+  • 
+  <a href="https://www.artokratia.com/spazio-aperto" style="color: inherit; text-decoration: none;">info@artokratia.com</a>
+</span>
+<span>Year 2025</span>
+
+  </div>
+<div class="testata-giornale">
+    <h1>ARTOKRATIA - CULTURAL NEWS</h1>
+    <div class="sottotitolo-testata">Chronicles of Figurative Arts, Caravaggism, and Great Contemporary Masters</div>
+  </div>
+
+  <div class="blocco-titolo">
+    <div class="occhiello">Historic Milestone at the Metropolitan Museum of Art, New York</div>
+    <h2>Alberto Rizzo: the Maestro from Bagheria Who Conquered <br>the Met and Caravaggesque Painting</h2>
+    <div class="sommario">From ministerial recognition at age 11 to international acclaim in Manhattan: the story of the first Italian artist admitted to the prestigious Copyist Program of the historic American institution since its founding in 1872.</div>
+    <div class="firma-redazione">By the Editorial Staff</div>
+  </div>
+
+  <div class="barra-audio">
+    <button id="btnPlayPause" class="btn-audio" onclick="gestisciAudio()">▶ Listen to the article</button>
+    <button id="btnStop" class="btn-audio btn-stop" onclick="fermaAudio()" style="display:none;">■ Stop</button>
+    <span id="statoAudio" class="stato-audio">Audio edition available</span>
+  </div>
+
+  <div class="griglia-colonne">
+    <!-- COLONNA 1 (SINISTRA) -->
+    <div class="colonna">
+      <p class="capolettera">Alberto Rizzo is a painter originally from Bagheria, in the province of Palermo, a renowned land of art and birthplace of illustrious masters of Italian culture. His extraordinary artistic journey has gained national and international acclaim for a major historic milestone tied to classical art and, in particular, the intricate tradition of Caravaggesque painting.</p>
+      <p>Rizzo's passion for drawing and art emerged from an early age. At just 11 years old, he received official recognition from the Italian Ministry of Public Education as a winner of the 34th European Schools Day—the first sign of a precocious talent destined to flourish over the years.</p>
+      <p>Beyond his foundational Sicilian roots, a pivotal chapter of his artistic development unfolded in London. During a seven-year stay in the British capital, he frequented the galleries of the National Gallery as an independent visitor, spending countless hours in direct, firsthand observation before the masterpieces of the Old Masters. That careful and sustained study became his most rigorous training ground, enabling him to meticulously perfect his pictorial technique, anatomical rendering, and dramatic use of color, while producing an extensive body of drawings, sketches, and preparatory studies.</p>
+    </div>
+
+    <!-- COLONNA 2 (CENTRALE) -->
+
+    <div class="colonna colonna-centrale">
+      <div class="citazione-box">
+        «A milestone that makes Alberto Rizzo the first Italian artist in history to be admitted to the Copyist Program of the Metropolitan Museum of Art in New York since its founding in 1872.»
+      </div>
+      <p>Particularly deep is his bond with Caravaggio. In 2019, marking the fiftieth anniversary of the dramatic theft of the celebrated <em>Nativity with St. Francis and St. Lawrence</em> from the Oratory of San Lorenzo in Palermo, Rizzo created a large, remarkably faithful reproduction of the masterpiece. In the following years, he consistently pursued his artistic research, producing paintings and studies focused on anatomy and Caravaggesque chiaroscuro.</p>
+      <p>His international breakthrough arrived in 2025, when he was selected for the exclusive Copyist Program at the Metropolitan Museum of Art (The Met) in New York. Inside the galleries of The Met, he painted a live copy of Caravaggio's <em>The Denial of Saint Peter</em>, earning official certification from the American institution—a prestigious achievement carried out before an attentive and large international audience.</p>
+    </div>
+
+    <!-- COLONNA 3 (DESTRA - SCHEDA) -->
+    <div class="colonna">
+      <div class="scheda-destra">
+        <h4>Artist Profile</h4>
+        <p><strong>Name:</strong> Alberto Rizzo</p>
+        <p><strong>Origin:</strong> Bagheria (Palermo), Sicily</p>
+        <p><strong>Specialization:</strong> Figurative painting, Caravaggesque studies, classical oil painting technique.</p>
+        <p>
+  <strong>Official Website:</strong><br>
+  <a href="https://www.en.albertorizzostudio.com/" target="_blank" rel="noopener noreferrer" style="color: #8b1e1e; font-weight: 700; text-decoration: none;">www.albertorizzostudio.com</a>
+</p>
+
+
+        <h4 style="margin-top: 18px;">Key Milestones</h4>
+        <ul>
+         <li><strong>1986, Bagheria:</strong> Early beginnings and award from the Italian Ministry of Public Education at age 11 (34th European Schools Day).</li>
+          <li><strong>2004, London:</strong> During a seven-year stay in London, frequent visits to the National Gallery to observe the Old Masters up close, study their techniques, and make preparatory sketches.</li>
+          <li><strong>2011, Bagheria:</strong> Return to Sicily and launch of in-depth research into historical painting techniques and the reproduction of masterpieces by the Old Masters.</li>
+          <li><strong>2019, Bagheria:</strong> Reproduction of Caravaggio's <em>Nativity</em> for the fiftieth anniversary of the Palermo theft.</li>
+          <li><strong>2025, New York:</strong> Historic admission to The Met to paint a live copy of Caravaggio's <em>The Denial of Saint Peter</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+   <!-- RIQUADRO IMMAGINE IN BASSO -->
+  <div class="box-foto">
+   <img src="https://github.com/ARTOKRATIA/foto-ARTOKRATIA/blob/main/Cattura%20di%20Cristo%20intera%20qualit%C3%A0%20tagliata.jpeg?raw=true
+" alt="Alberto Rizzo in studio">
+
+        <div class="didascalia-foto"><strong>In studio:</strong> Painter Alberto Rizzo during the execution and study phases of Caravaggio's <em>The Taking of Christ</em>, highlighting the dramatic control of chiaroscuro and anatomical details.</div>
+  </div>
+
+
+
+<div class="sezione-eco">
+  <div class="barra-titolo-eco">
+    <span>MEDIA COVERAGE &amp; INSTITUTIONAL RECOGNITION</span>
+  </div>
+  <div class="griglia-eco">
+    <div class="box-eco">
+      <h4>National &amp; Regional Press</h4>
+      <p>News of this historic achievement was widely featured in major newspapers and news outlets such as <strong>La Repubblica</strong>, <strong>PalermoToday</strong>, and <strong>BagheriaNews</strong>, celebrating the excellence of Sicilian art worldwide.</p>
+    </div>
+    <div class="box-eco">
+      <h4>150 Years of History at The Met</h4>
+      <p>The news outlet <strong>Vistanet</strong> highlighted the historic milestone: Rizzo is indeed the first Italian painter to be welcomed into the Metropolitan Museum's Copyist Program in its more than 150-year history.</p>
+    </div>
+    <div class="box-eco">
+      <h4>Municipality of Bagheria</h4>
+      <p>The Municipal Administration of Bagheria dedicated an official press release to the Maestro on its institutional channels, one year after his return from the United States.</p>
+    </div>
+  </div>
+</div>
+
+
+   <div class="footer-giornale">
+    <span>Artistic and Cultural Review — Official Document</span>
+    <span>
+  <a href="https://www.artokratia.com/cultural-news" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Artokratia Cultural News</a>
+</span>
+
+    <span>Digital Edition • All rights reserved</span>
+
+  </div>
+
+</div>
+<script>
+  let inLettura = false;
+  let inPausa = false;
+
+  function gestisciAudio() {
+    if (!('speechSynthesis' in window)) {
+      alert("Your browser does not support text-to-speech.");
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    const btnPlay = document.getElementById('btnPlayPause');
+    const btnStop = document.getElementById('btnStop');
+    const stato = document.getElementById('statoAudio');
+
+    if (inLettura && !inPausa) {
+      synth.pause();
+      inPausa = true;
+      btnPlay.textContent = "▶ Resume";
+      stato.textContent = "Reading paused";
+      return;
+    }
+
+    if (inLettura && inPausa) {
+      synth.resume();
+      inPausa = false;
+      btnPlay.textContent = "❚❚ Pause";
+      stato.textContent = "Reading...";
+      return;
+    }
+
+    synth.cancel();
+
+    const titolo = document.querySelector('.blocco-titolo h2')?.innerText || "";
+        const sommario = document.querySelector('.sommario')?.innerText || "";
+    const paragrafiArticolo = Array.from(document.querySelectorAll('.griglia-colonne .colonna:not(:last-child) p'))
+      .map(p => p.innerText).join(" ");
+    const ecoMediatica = Array.from(document.querySelectorAll('.box-eco'))
+      .map(box => box.innerText).join(". ");
+
+    const testoCompleto = `${titolo}. ${sommario}. ${paragrafiArticolo}. ${ecoMediatica}`;
+    const utterance = new SpeechSynthesisUtterance(testoCompleto);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.96;
+
+    /*
+    const voci = synth.getVoices();
+    const voceInglese = voci.find(v => v.lang.includes('en') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Jenny') || v.name.includes('Aria'))) 
+                      || voci.find(v => v.lang.includes('en'));
+    if (voceInglese) utterance.voice = voceInglese;
+    */
+
+    utterance.onend = function() {
+      fermaAudio();
+    };
+
+    utterance.onerror = function() {
+      fermaAudio();
+    };
+
+    synth.speak(utterance);
+    inLettura = true;
+    inPausa = false;
+    btnPlay.textContent = "❚❚ Pause";
+    btnStop.style.display = "inline-block";
+    stato.textContent = "Reading...";
+  }
+
+  function fermaAudio() {
+    window.speechSynthesis.cancel();
+    inLettura = false;
+    inPausa = false;
+    document.getElementById('btnPlayPause').textContent = "▶ Listen to the article";
+    document.getElementById('btnStop').style.display = "none";
+    document.getElementById('statoAudio').textContent = "Audio edition available";
+  }
+
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  window.onbeforeunload = () => window.speechSynthesis.cancel();
+
+  // XXXXXXXXXXXXXXXXXXXXXXXXXXXX INCOLLA QUI I 5 LINK COMPLETI DA UNA PAGINA FUNZIONANTE XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+  const articoliPubblicati = [
+  "https://www.artokratia.com/art-salvador-mundi",
+  "https://www.artokratia.com/art-ecce-homo",
+  "https://www.artokratia.com/art-rizzo-alberto",
+  "https://www.artokratia.com/art-nuovo-caravaggio",
+  "https://www.artokratia.com/art-nativita-furto"
+
+  ];
+
+  (function impostaLinkCasuale() {
+    const linkEl = document.getElementById('linkArticoloCasuale');
+    if (!linkEl) return;
+    const urlAttuale = document.referrer || "";
+    const altriArticoli = articoliPubblicati.filter(link => !urlAttuale.includes(link.split('/').pop()));
+    const pool = altriArticoli.length > 0 ? altriArticoli : articoliPubblicati;
+    const scelto = pool[Math.floor(Math.random() * pool.length)];
+    linkEl.href = scelto;
+  })();
+</script>
+
+</body>
+</html>
+</body>
+</html>
